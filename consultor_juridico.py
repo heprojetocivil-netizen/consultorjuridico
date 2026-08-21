@@ -10,114 +10,80 @@ st.set_page_config(page_title="CONSULTOR JURÍDICO", layout="wide")
 # --- ESTILO CSS ---
 st.markdown("""
     <style>
-    @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Sans:wght@400;500;600&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
-    .stApp { background-color: #FFFFFF; color: #000000; font-family: 'DM Sans', sans-serif; }
-    [data-testid="stSidebar"] { display: none; }
+    .stApp { background-color:#F6FBF4; font-family:'Inter',sans-serif; }
+    [data-testid="stSidebar"] { display:none; }
 
-    .stTextInput>div>div>input,
-    .stTextArea>div>textarea,
-    .stSelectbox>div>div>div {
-        background-color: #F5F3FF !important;
-        color: #000000 !important;
-        border: 1px solid #7C3AED !important;
-        font-family: 'DM Sans', sans-serif !important;
+    .stTextInput>div>div>input, .stTextArea>div>textarea,
+    .stSelectbox>div>div>div, .stNumberInput>div>div>input {
+        background-color:#FFFFFF !important; color:#1A1A2E !important;
+        border:1px solid #CED4DA !important; font-family:'Inter',sans-serif !important;
     }
 
     .stButton>button {
-        width: 100%; border-radius: 12px; height: 3.5em;
-        background: linear-gradient(135deg, #4C1D95, #6D28D9) !important;
-        color: white !important; font-weight: 600; border: none;
-        box-shadow: 2px 2px 8px rgba(76,29,149,0.25);
-        font-family: 'DM Sans', sans-serif !important;
-        transition: all 0.2s ease;
+        width:100%; border-radius:10px; height:3.2em;
+        background:linear-gradient(135deg,#16A34A,#15803D) !important; color:white !important;
+        font-weight:600; border:none; box-shadow:2px 2px 8px rgba(0,0,0,0.1);
+        font-family:'Inter',sans-serif !important; transition:all 0.2s ease;
     }
-    .stButton>button *, .stButton>button p { color: white !important; }
-    .stButton>button:hover { background: linear-gradient(135deg, #3B0764, #4C1D95) !important; transform: translateY(-1px); }
+    .stButton>button:hover { background:linear-gradient(135deg,#15803D,#166534) !important; transform:translateY(-1px); }
+    .stApp .stButton>button, .stApp .stButton>button p,
+    .stApp .stButton>button span, .stApp .stButton>button div { color:white !important; }
 
-    h1, h2, h3 { font-family: 'Playfair Display', serif !important; color: #1A1A2E !important; }
-    p, span, label, div { color: #1A1A2E !important; font-family: 'DM Sans', sans-serif; }
+    .stApp h1, .stApp h2, .stApp h3 { color:#14532D !important; font-family:'Inter',sans-serif !important; font-weight:700 !important; }
 
-    .card {
-        background: linear-gradient(135deg, #F5F3FF 0%, #EDE9FE 100%);
-        padding: 22px; border-radius: 16px;
-        border: 1px solid #7C3AED; margin-bottom: 15px;
-        color: #1A1A2E; box-shadow: 0 2px 12px rgba(76,29,149,0.08);
-        white-space: pre-wrap;
-    }
-    .card-dark {
-        background: linear-gradient(135deg, #1E0A3C 0%, #15052B 100%);
-        padding: 22px; border-radius: 16px;
-        border: 1px solid #6D28D9; margin-bottom: 15px;
-        white-space: pre-wrap;
-    }
-    .card-dark, .card-dark * { color: #DDD6FE !important; }
+    .card { background:linear-gradient(135deg,#F0FDF4,#DCFCE7); padding:20px; border-radius:14px; border:1px solid #86EFAC; margin-bottom:14px; white-space:normal; word-wrap:break-word; }
+    .stApp .card, .stApp .card p, .stApp .card span, .stApp .card div, .stApp .card strong, .stApp .card em { color:#14532D !important; }
 
-    .card-orange {
-        background: linear-gradient(135deg, #FFF7ED 0%, #FFEDD5 100%);
-        padding: 22px; border-radius: 16px;
-        border: 1px solid #FDBA74; margin-bottom: 15px;
-        white-space: pre-wrap;
-    }
-    .card-red {
-        background: linear-gradient(135deg, #FFF5F5 0%, #FEE2E2 100%);
-        padding: 22px; border-radius: 16px;
-        border: 1px solid #FCA5A5; margin-bottom: 15px;
-        white-space: pre-wrap;
-    }
-    .card-green {
-        background: linear-gradient(135deg, #F0FDF4 0%, #DCFCE7 100%);
-        padding: 22px; border-radius: 16px;
-        border: 1px solid #86EFAC; margin-bottom: 15px;
-        white-space: pre-wrap;
-    }
-    .card-blue {
-        background: linear-gradient(135deg, #EFF6FF 0%, #DBEAFE 100%);
-        padding: 22px; border-radius: 16px;
-        border: 1px solid #93C5FD; margin-bottom: 15px;
-        white-space: pre-wrap;
-    }
+    .card-dark { background:linear-gradient(135deg,#DCFCE7,#D1FAE5); padding:20px; border-radius:14px; border:1px solid #6EE7B7; margin-bottom:14px; white-space:normal; word-wrap:break-word; }
+    .stApp .card-dark, .stApp .card-dark p, .stApp .card-dark span, .stApp .card-dark div, .stApp .card-dark strong { color:#14532D !important; }
 
-    .badge         { background: #4C1D95; color: white !important; padding: 4px 14px; border-radius: 20px; font-size: 0.78em; font-weight: 600; display: inline-block; margin: 2px; }
-    .badge-verde   { background: #059669; color: white !important; padding: 4px 14px; border-radius: 20px; font-size: 0.78em; font-weight: 600; display: inline-block; margin: 2px; }
-    .badge-vermelho{ background: #DC2626; color: white !important; padding: 4px 14px; border-radius: 20px; font-size: 0.78em; font-weight: 600; display: inline-block; margin: 2px; }
-    .badge-amarelo { background: #D97706; color: white !important; padding: 4px 14px; border-radius: 20px; font-size: 0.78em; font-weight: 600; display: inline-block; margin: 2px; }
+    .card-green { background:linear-gradient(135deg,#DCFCE7,#BBF7D0); padding:20px; border-radius:14px; border:1px solid #4ADE80; margin-bottom:14px; white-space:normal; word-wrap:break-word; }
+    .stApp .card-green, .stApp .card-green p, .stApp .card-green span, .stApp .card-green div { color:#14532D !important; }
 
-    .stat-box { background: #F5F3FF; border-radius: 12px; padding: 18px; text-align: center; border: 1px solid #7C3AED; }
-    .stat-numero { font-size: 2em; font-weight: 700; color: #4C1D95 !important; font-family: 'Playfair Display', serif; }
+    .card-blue { background:linear-gradient(135deg,#EFF6FF,#DBEAFE); padding:20px; border-radius:14px; border:1px solid #93C5FD; margin-bottom:14px; white-space:normal; word-wrap:break-word; }
+    .stApp .card-blue, .stApp .card-blue p, .stApp .card-blue span, .stApp .card-blue div { color:#1E3A8A !important; }
 
-    .hist-item { background: #F5F3FF; border-radius: 10px; padding: 12px 16px; margin-bottom: 8px; border-left: 4px solid #6D28D9; }
+    .card-red { background:linear-gradient(135deg,#FFF5F5,#FEE2E2); padding:20px; border-radius:14px; border:1px solid #FECACA; margin-bottom:14px; white-space:normal; word-wrap:break-word; }
+    .stApp .card-red, .stApp .card-red p, .stApp .card-red span, .stApp .card-red div { color:#7F1D1D !important; }
 
-    .modulo-card {
-        background: #FFFFFF; border: 1px solid #C4B5FD; border-radius: 14px;
-        padding: 16px; text-align: center; cursor: pointer;
-        transition: all 0.2s ease;
-    }
-    .modulo-card:hover { border-color: #6D28D9; box-shadow: 0 4px 12px rgba(76,29,149,0.15); }
+    .card-yellow { background:linear-gradient(135deg,#FFFBEB,#FEF3C7); padding:18px; border-radius:12px; border:1px solid #FCD34D; margin-bottom:12px; white-space:normal; word-wrap:break-word; }
+    .stApp .card-yellow, .stApp .card-yellow p, .stApp .card-yellow span, .stApp .card-yellow div { color:#78350F !important; }
 
-    .perfil-btn>button {
-        background: linear-gradient(135deg, #4C1D95, #6D28D9) !important;
-        color: white !important; font-weight: 700 !important;
-        border-radius: 12px !important; height: 3em !important;
-    }
-    .perfil-btn>button *, .perfil-btn>button p { color: white !important; }
+    .stat-box { background:#FFFFFF; border-radius:12px; padding:16px; text-align:center; border:1px solid #86EFAC; }
+    .stApp .stat-box div, .stApp .stat-box span, .stApp .stat-box p { color:#14532D !important; }
+    .stApp .stat-numero, .stat-numero { font-size:2em; font-weight:700; color:#166534 !important; }
 
-    .disclaimer {
-        background: #FFFBEB; border: 1px solid #FDE68A; border-radius: 10px;
-        padding: 12px 16px; font-size: 0.8em; color: #92400E; margin-top: 14px; line-height: 1.6;
-    }
+    .hist-item { background:#FFFFFF; border-radius:10px; padding:12px 16px; margin-bottom:8px; border-left:4px solid #86EFAC; }
+    .stApp .hist-item, .stApp .hist-item p, .stApp .hist-item span, .stApp .hist-item div, .stApp .hist-item small { color:#14532D !important; }
 
-    .disclaimer-topo {
-        background: #F5F3FF; border: 2px solid #7C3AED; border-radius: 12px;
-        padding: 14px 18px; font-size: 0.85em; color: #4C1D95; margin-bottom: 16px; line-height: 1.6;
-    }
+    .badge { background:#166534; color:white !important; padding:4px 12px; border-radius:20px; font-size:0.78em; font-weight:600; display:inline-block; margin:2px; }
+    .badge-verde { background:#059669; color:white !important; padding:4px 12px; border-radius:20px; font-size:0.78em; font-weight:600; display:inline-block; margin:2px; }
+    .badge-amarelo { background:#B45309; color:white !important; padding:4px 12px; border-radius:20px; font-size:0.78em; font-weight:600; display:inline-block; margin:2px; }
+    .badge-azul { background:#1D4ED8; color:white !important; padding:4px 12px; border-radius:20px; font-size:0.78em; font-weight:600; display:inline-block; margin:2px; }
+    .badge-roxo { background:#6D28D9; color:white !important; padding:4px 12px; border-radius:20px; font-size:0.78em; font-weight:600; display:inline-block; margin:2px; }
 
-    .provas-item {
-        background: #FFFFFF; border: 1px solid #C4B5FD; border-radius: 10px;
-        padding: 10px 16px; margin-bottom: 6px;
-    }
+    .divider { border:none; height:1px; background:linear-gradient(to right,transparent,#86EFAC,transparent); margin:18px 0; }
 
-    .divider { border: none; height: 1px; background: linear-gradient(to right, transparent, #7C3AED, transparent); margin: 20px 0; }
+    .chat-user { background:#FFFFFF; border:1px solid #86EFAC; border-radius:12px 12px 4px 12px; padding:12px 16px; margin:8px 0; }
+    .stApp .chat-user, .stApp .chat-user p, .stApp .chat-user span, .stApp .chat-user div { color:#14532D !important; }
+
+    .chat-persona { background:#F6FBF4; border:1px solid #86EFAC; border-radius:4px 12px 12px 12px; padding:12px 16px; margin:8px 0; }
+    .stApp .chat-persona, .stApp .chat-persona p, .stApp .chat-persona span, .stApp .chat-persona div { color:#14532D !important; }
+
+    .questao-box { background:#FFFFFF; border:2px solid #86EFAC; border-radius:12px; padding:18px; margin-bottom:14px; }
+    .stApp .questao-box, .stApp .questao-box p, .stApp .questao-box span, .stApp .questao-box div { color:#14532D !important; }
+
+    .avaliacao-box { background:#FFFFFF; border:2px solid #86EFAC; border-radius:14px; padding:18px; margin-bottom:12px; }
+    .stApp .avaliacao-box, .stApp .avaliacao-box p, .stApp .avaliacao-box span, .stApp .avaliacao-box div { color:#14532D !important; }
+
+    .meta-box { background:#FFFFFF; border:2px solid #86EFAC; border-radius:12px; padding:16px; text-align:center; margin:10px 0; }
+    .stApp .meta-box, .stApp .meta-box div, .stApp .meta-box span { color:#14532D !important; }
+    .stApp .meta-numero { font-size:2em; font-weight:700; color:#166534 !important; }
+
+    .chat-scroll-container { max-height:40vh; overflow-y:auto; display:flex; flex-direction:column; scroll-behavior:smooth; padding-bottom:4px; }
+    .chat-scroll-container > * { flex-shrink:0; }
     </style>
 """, unsafe_allow_html=True)
 
@@ -218,7 +184,7 @@ Usuário: {st.session_state.usuario}.{contexto_estado}
                 {"role": "system", "content": system},
                 {"role": "user", "content": prompt},
             ],
-            model="llama-3.3-70b-versatile",
+            model="openai/gpt-oss-120b",
         )
         return response.choices[0].message.content
     except Exception as e:
@@ -242,7 +208,6 @@ def barra_salvar():
             unsafe_allow_html=True
         )
     with col_btn:
-        st.markdown("<br>", unsafe_allow_html=True)
         st.download_button(
             label="💾 SALVAR MEUS DADOS (.json)",
             data=gerar_json_sessao(),
@@ -273,7 +238,6 @@ MODULOS = {
 if st.session_state.etapa == "Login":
     col1, col2, col3 = st.columns([1, 2, 1])
     with col2:
-        st.markdown("<br><br>", unsafe_allow_html=True)
         st.title("⚖️ CONSULTOR JURÍDICO")
         st.markdown("**Orientação jurídica geral para o seu dia a dia — não substitui advogado, mas te ajuda a entender seus direitos**")
 
@@ -313,7 +277,7 @@ if st.session_state.etapa == "Login":
             st.markdown("<hr class='divider'>", unsafe_allow_html=True)
             st.markdown("**Ou entre com outro nome:**")
 
-        nome  = st.text_input("Seu Nome:")
+        nome = st.text_input("Seu Nome:", key="input_nome_login")
         chave = st.text_input("Sua Chave API da Groq:", type="password", key="chave_nova")
 
         if not perfis:
@@ -410,7 +374,6 @@ elif st.session_state.etapa == "App":
             st.title(f"Olá, {st.session_state.usuario}! ⚖️")
             st.markdown("<span class='badge'>Orientação Jurídica</span>", unsafe_allow_html=True)
         with col_r:
-            st.markdown("<br>", unsafe_allow_html=True)
             if st.button("🚪 Sair"):
                 for k in list(st.session_state.keys()):
                     del st.session_state[k]
@@ -431,11 +394,9 @@ elif st.session_state.etapa == "App":
                     st.rerun()
                 except Exception:
                     st.error("Arquivo inválido.")
-            st.markdown("<br>", unsafe_allow_html=True)
 
         st.session_state.estado_padrao = st.text_input("📍 Seu estado (opcional, ajuda em questões regionais):", value=st.session_state.estado_padrao, placeholder="ex: São Paulo, Minas Gerais...")
 
-        st.markdown("<br>", unsafe_allow_html=True)
 
         modulos_count = {}
         for c in st.session_state.historico_consultas:
@@ -447,7 +408,6 @@ elif st.session_state.etapa == "App":
         c3.markdown(f"<div class='stat-box'><div class='stat-numero'>{len(modulos_count)}</div><div>Áreas consultadas</div></div>", unsafe_allow_html=True)
         c4.markdown(f"<div class='stat-box'><div class='stat-numero'>{modulos_count.get('Consumidor',0)}</div><div>Direito do Consumidor</div></div>", unsafe_allow_html=True)
 
-        st.markdown("<br>", unsafe_allow_html=True)
         st.markdown("<div class='card'>💡 <em>'Conhecer seus direitos é o primeiro passo para exercê-los. O segundo é saber quando buscar ajuda profissional.'</em></div>", unsafe_allow_html=True)
 
         st.markdown("### 🗺️ Módulos disponíveis")
@@ -857,7 +817,6 @@ Para causas de menor valor, sem precisar de advogado, para causas até um determ
             ]
 
             st.markdown(f"**{len(consultas_f)} consulta(s) encontrada(s)**")
-            st.markdown("<br>", unsafe_allow_html=True)
 
             for i, item in enumerate(reversed(consultas_f)):
                 idx_real = len(st.session_state.consultas_salvas) - 1 - i
